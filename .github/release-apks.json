@@ -299,25 +299,25 @@
       "releases": [
         {
           "repository": "PikuZheng/smartdns",
-          "tag": "1.2026.v48.5.4_with_ui"
+          "tag": "1.2026.v48.5.7_with_ui"
         },
         {
           "repository": "PikuZheng/smartdns",
-          "tag": "1.2026.v48.5.4"
+          "tag": "1.2026.v48.5.7"
         }
       ],
       "artifacts": [
         {
           "type": "file",
-          "url": "https://github.com/PikuZheng/smartdns/releases/download/1.2026.v48.5.4_with_ui/smartdns_with_ui.1.2026.v48.5.4.x86_64.apk",
-          "sha256": "292a70583f4c7d7401bc9e84d24d4e2b36c03a79300806c3d4ab388ebd935783",
-          "output": "smartdns-1.2026.v48.5.4.apk"
+          "url": "https://github.com/PikuZheng/smartdns/releases/download/1.2026.v48.5.7_with_ui/smartdns_with_ui.1.2026.v48.5.7.x86_64.apk",
+          "sha256": "a23fb0a1bcb4b9a01bdc6b8826e22e29c5cc01de0c5d31df9f18072820f73f93",
+          "output": "smartdns-1.2026.v48.5.7.apk"
         },
         {
           "type": "file",
-          "url": "https://github.com/PikuZheng/smartdns/releases/download/1.2026.v48.5.4/luci-app-smartdns.1.2026.v48.5.4.luci-all.apk",
-          "sha256": "d882efccab5dbcd4e13945b3d5a6a78f55b010f80405a63e51b177ef794a5731",
-          "output": "luci-app-smartdns-1.2026.v48.5.4.apk"
+          "url": "https://github.com/PikuZheng/smartdns/releases/download/1.2026.v48.5.7/luci-app-smartdns.1.2026.v48.5.7.luci-all.apk",
+          "sha256": "cd2a5458e97a342bd3eb2f6981298bbb6623baea860e5f5628a6a48a07012649",
+          "output": "luci-app-smartdns-1.2026.v48.5.7.apk"
         }
       ]
     },
