@@ -228,7 +228,7 @@
       "releases": [
         {
           "repository": "levi882/OpenWrt-nikki",
-          "tag": "v1.26.2-mihomo-1.19.34"
+          "tag": "v1.26.2-mihomo-1.19.35"
         }
       ],
       "metadata": {
@@ -238,27 +238,27 @@
         {
           "type": "archive",
           "format": "tar.gz",
-          "url": "https://github.com/levi882/OpenWrt-nikki/releases/download/v1.26.2-mihomo-1.19.34/nikki_x86_64-openwrt-25.12.tar.gz",
-          "sha256": "ff336ba4b4a2b1e15daab590c096dd9f06c27badc7e4b55a2d5c7eafd0ad30d0",
+          "url": "https://github.com/levi882/OpenWrt-nikki/releases/download/v1.26.2-mihomo-1.19.35/nikki_x86_64-openwrt-25.12.tar.gz",
+          "sha256": "f98d1b4664e890fc73a3bac1ff29d944d6fd1c5463d9c3ef82ed2495b1c0421f",
           "files": [
             {
               "source": "luci-app-nikki-1.26.2-r5.apk",
-              "sha256": "041eaba85cb8072fe2710e931a912c065fce1850769400444c3a40ed98c02a5b",
+              "sha256": "7ac6894cce66bbe318f48e7a935807d0c9991bbcc89808fe130b136a6f576c68",
               "output": "luci-app-nikki-1.26.2-r5.apk"
             },
             {
               "source": "luci-i18n-nikki-zh-cn-26.226.24813~565cd29.apk",
-              "sha256": "c15468fc5589b61052409db715899e45af3bfebb6f3168c189d2ced19a6e54c5",
+              "sha256": "620f3e9f319206c815dbdc046bc7de84e459e3eacc9461b02067eaab79cf5a1c",
               "output": "luci-i18n-nikki-zh-cn-26.226.24813~565cd29.apk"
             },
             {
-              "source": "mihomo-meta-1.19.34.apk",
-              "sha256": "41f9b3fe7b61a57b705db9e00c98f7a1751d817398013e3ba639b3931d9bdeae",
-              "output": "mihomo-meta-1.19.34.apk"
+              "source": "mihomo-meta-1.19.35.apk",
+              "sha256": "471f77b6437c91c025ae830f84b45b80ca27b4361a64b9bb16a46791a12f3387",
+              "output": "mihomo-meta-1.19.35.apk"
             },
             {
               "source": "nikki-2026.10.10-r8.apk",
-              "sha256": "2acef876c5f9465eebca8130be7e9ca76448c4e71f51a37883d6e12f6eea8104",
+              "sha256": "553c6d8b93cb9ede8ce914537853afde9c59e5ae1ba74c529f0e18452fb233b9",
               "output": "nikki-2026.10.10-r8.apk"
             }
           ]
