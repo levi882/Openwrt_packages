@@ -86,7 +86,7 @@ fn seed_local_feed(fixture: &mut Fixture) -> PathBuf {
         ),
     );
     let manifest = json!({"format": 1, "created": 1, "arch": "x86_64", "myfeed": fixture.options.myfeed_repo,
-        "packages": ["curl", "overlay-restore@myfeed>=0.2.0-r20", "luci-app-overlay-restore@myfeed>=0.2.0-r23"],
+        "packages": ["curl", "overlay-restore@myfeed>=0.2.0-r21", "luci-app-overlay-restore@myfeed>=0.2.0-r23"],
         "warnings": [], "files": {"curl-test.apk": util::digest_file(&store.join("cache/curl-test.apk")).unwrap(),
             "../repositories.list": util::digest_file(&store.join("repositories.list")).unwrap()}});
     save_json(&store.join("manifest.json"), &manifest).unwrap();
@@ -1001,6 +1001,10 @@ fn overlay_layout_prunes_packaged_and_runtime_files() {
                 b"old bootstrap key",
             ),
             ("overlay/upper/lib/modules/old/kernel.ko", b"module"),
+            ("overlay/upper/etc/nikki/ucode/include.uc", b"old helper"),
+            ("overlay/upper/etc/nikki/scripts/include.sh", b"old script"),
+            ("overlay/upper/etc/nikki/run/config.yaml", b"generated"),
+            ("overlay/upper/etc/nikki/profiles/home.yaml", b"user"),
             (
                 "overlay/upper/www/luci-static/resources/view/system/overlay-restore.js",
                 b"old UI",
@@ -1022,7 +1026,12 @@ fn overlay_layout_prunes_packaged_and_runtime_files() {
             .iter()
             .map(|entry| entry.path.as_str())
             .collect::<Vec<_>>(),
-        ["etc/config/system", "root/note", "usr/bin/custom"]
+        [
+            "etc/config/system",
+            "etc/nikki/profiles/home.yaml",
+            "root/note",
+            "usr/bin/custom"
+        ]
     );
 }
 
@@ -1967,8 +1976,8 @@ fn package_retry_does_not_repeat_completed_upgrades() {
             })
             .count()
     };
-    assert_eq!(attempts("nikki@myfeed"), 1);
-    assert_eq!(attempts("luci-app-nikki@myfeed"), 2);
+    assert_eq!(attempts("nikki@myfeed>=2026.12.12-r9"), 1);
+    assert_eq!(attempts("luci-app-nikki@myfeed>=1.27.0-r6"), 2);
 }
 
 const LUCI_CORE: [&str; 5] = [

@@ -19,6 +19,17 @@ struct Repository {
     tagged_before: Vec<String>,
 }
 
+// Require the fork revisions newer than the stock 1.27.0 firmware pair.
+pub(crate) const NIKKI_REQUEST: &str = "nikki@myfeed>=2026.12.12-r9";
+
+pub(crate) fn feed_request(name: &str) -> String {
+    match name {
+        "nikki" => NIKKI_REQUEST.into(),
+        "luci-app-nikki" => "luci-app-nikki@myfeed>=1.27.0-r6".into(),
+        _ => format!("{name}@myfeed"),
+    }
+}
+
 fn tagged_name(line: &str) -> Option<&str> {
     let (name, suffix) = line.split_once("@myfeed")?;
     if name.is_empty()
@@ -229,7 +240,7 @@ pub fn prepare_network_packages(jobs: &Jobs, id: &str) -> Result<()> {
             if crate::local_feed::run(
                 jobs,
                 id,
-                &["apk", "--wait", "30", "add", &format!("{package}@myfeed")],
+                &["apk", "--wait", "30", "add", &feed_request(package)],
                 180,
             )?
             .0 != 0
@@ -408,7 +419,7 @@ pub fn install_packages(jobs: &Jobs, id: &str) -> Result<()> {
                     jobs, &mut state, package, "running", "install", required, "",
                 )?;
                 let argument = if tagged {
-                    format!("{package}@myfeed")
+                    feed_request(package)
                 } else {
                     package.clone()
                 };
