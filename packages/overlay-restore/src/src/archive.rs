@@ -363,6 +363,9 @@ fn exclusion(
         "etc/init.d",
         "etc/rc.d",
         "etc/uci-defaults",
+        // Nikki's RPC module imports helpers from the installed package.
+        "etc/nikki/ucode",
+        "etc/nikki/run",
         "lib/modules",
         "etc/modules.d",
         "etc/modules-boot.d",
@@ -379,6 +382,11 @@ fn exclusion(
     ];
     let files = [
         "etc/config/overlay_restore",
+        "etc/nikki/scripts/firewall_include.sh",
+        "etc/nikki/scripts/include.sh",
+        "etc/nikki/scripts/debug.sh",
+        "etc/nikki/scripts/repair_legacy_init.sh",
+        "etc/nikki/scripts/update_china_ip.sh",
         "etc/board.json",
         // Login banners can embed the backup firmware's version. Keep the
         // destination's banners, just like its release metadata.

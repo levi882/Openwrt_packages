@@ -475,10 +475,13 @@ fn bootstrap(jobs: &Jobs, id: &str, upper: &Path, options: &Options) -> Result<(
         "--no-commit-hooks",
         "add",
         "--upgrade",
-        "overlay-restore@myfeed>=0.2.0-r18",
+        "overlay-restore@myfeed>=0.2.0-r21",
         "luci-app-overlay-restore@myfeed>=0.2.0-r23",
     ];
-    for (name, argument) in [("smartdns", "smartdns@myfeed"), ("nikki", "nikki@myfeed")] {
+    for (name, argument) in [
+        ("smartdns", "smartdns@myfeed"),
+        ("nikki", crate::packages::NIKKI_REQUEST),
+    ] {
         if options
             .myfeed_packages
             .iter()

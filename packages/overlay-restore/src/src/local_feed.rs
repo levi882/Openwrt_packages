@@ -132,10 +132,10 @@ fn required(_jobs: &Jobs, options: &Options) -> Result<Vec<String>> {
             options
                 .myfeed_packages
                 .iter()
-                .map(|p| format!("{p}@myfeed")),
+                .map(|p| crate::packages::feed_request(p)),
         )
         .chain([
-            "overlay-restore@myfeed>=0.2.0-r20".into(),
+            "overlay-restore@myfeed>=0.2.0-r21".into(),
             "luci-app-overlay-restore@myfeed>=0.2.0-r23".into(),
         ])
         .collect();
