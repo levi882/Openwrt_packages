@@ -199,25 +199,25 @@
       "releases": [
         {
           "repository": "levi882/luci-app-lucky",
-          "tag": "v3.7.1"
+          "tag": "v3.10.0_beta"
         }
       ],
       "artifacts": [
         {
           "type": "file",
-          "url": "https://github.com/levi882/luci-app-lucky/releases/download/v3.7.1/lucky-3.7.1-r3_x86_64.apk",
-          "sha256": "4e3c7bc7f7f8c7f375d92c7401fee319ccf85db2b025647bcec8ceb5bfb9dae0",
-          "output": "lucky-3.7.1-r3.apk"
+          "url": "https://github.com/levi882/luci-app-lucky/releases/download/v3.10.0_beta/lucky-3.10.0_beta-r3_x86_64.apk",
+          "sha256": "9ab421feb87ae58351435edfc7681212f7c456887ad228b159320c4a6e8c1b32",
+          "output": "lucky-3.10.0_beta-r3.apk"
         },
         {
           "type": "file",
-          "url": "https://github.com/levi882/luci-app-lucky/releases/download/v3.7.1/luci-app-lucky-2.2.2-r3_x86_64.apk",
+          "url": "https://github.com/levi882/luci-app-lucky/releases/download/v3.10.0_beta/luci-app-lucky-2.2.2-r3_x86_64.apk",
           "sha256": "2e019ad2e6098cc3f5fd230b723f3b6501a2d2f623618cd126ec9716026b6fbe",
           "output": "luci-app-lucky-2.2.2-r3.apk"
         },
         {
           "type": "file",
-          "url": "https://github.com/levi882/luci-app-lucky/releases/download/v3.7.1/luci-i18n-lucky-zh-cn-2.2.2-r3_x86_64.apk",
+          "url": "https://github.com/levi882/luci-app-lucky/releases/download/v3.10.0_beta/luci-i18n-lucky-zh-cn-2.2.2-r3_x86_64.apk",
           "sha256": "f9d7a099e74cba8138491aeec72c29e50c8f42322756c8e84cb2dd5a92881648",
           "output": "luci-i18n-lucky-zh-cn-2.2.2-r3.apk"
         }
@@ -228,7 +228,7 @@
       "releases": [
         {
           "repository": "levi882/OpenWrt-nikki",
-          "tag": "v1.26.2-mihomo-1.19.35"
+          "tag": "v1.27.0"
         }
       ],
       "metadata": {
@@ -238,28 +238,28 @@
         {
           "type": "archive",
           "format": "tar.gz",
-          "url": "https://github.com/levi882/OpenWrt-nikki/releases/download/v1.26.2-mihomo-1.19.35/nikki_x86_64-openwrt-25.12.tar.gz",
-          "sha256": "f98d1b4664e890fc73a3bac1ff29d944d6fd1c5463d9c3ef82ed2495b1c0421f",
+          "url": "https://github.com/levi882/OpenWrt-nikki/releases/download/v1.27.0/nikki_x86_64-openwrt-25.12.tar.gz",
+          "sha256": "96ecc79c3437e3673a31e87ba64dad0f5b6d6c2a0c20b84e7e0eb8eedb918dd0",
           "files": [
             {
-              "source": "luci-app-nikki-1.26.2-r5.apk",
-              "sha256": "7ac6894cce66bbe318f48e7a935807d0c9991bbcc89808fe130b136a6f576c68",
-              "output": "luci-app-nikki-1.26.2-r5.apk"
+              "source": "luci-app-nikki-1.27.0-r6.apk",
+              "sha256": "79adb6c0f63fc94ec425fd8bec1e5be6fe6e6553555c6e079d0aae9116cb7b9e",
+              "output": "luci-app-nikki-1.27.0-r6.apk"
             },
             {
-              "source": "luci-i18n-nikki-zh-cn-26.226.24813~565cd29.apk",
-              "sha256": "620f3e9f319206c815dbdc046bc7de84e459e3eacc9461b02067eaab79cf5a1c",
-              "output": "luci-i18n-nikki-zh-cn-26.226.24813~565cd29.apk"
+              "source": "luci-i18n-nikki-zh-cn-26.349.41904~cc07c61.apk",
+              "sha256": "e619e6193b2989be6c7ee16392030b42991925728efa210e48fd2b3f0d6a76a5",
+              "output": "luci-i18n-nikki-zh-cn-26.349.41904~cc07c61.apk"
             },
             {
               "source": "mihomo-meta-1.19.35.apk",
-              "sha256": "471f77b6437c91c025ae830f84b45b80ca27b4361a64b9bb16a46791a12f3387",
+              "sha256": "63a8af214c9f2824dba89f2e0cdd62518478def60a7382283900df8347888f18",
               "output": "mihomo-meta-1.19.35.apk"
             },
             {
-              "source": "nikki-2026.10.10-r8.apk",
-              "sha256": "553c6d8b93cb9ede8ce914537853afde9c59e5ae1ba74c529f0e18452fb233b9",
-              "output": "nikki-2026.10.10-r8.apk"
+              "source": "nikki-2026.12.12-r9.apk",
+              "sha256": "8290a8a2f8f68479585813887c5e3a1a3313a88dd7543e451ea94ab48450acda",
+              "output": "nikki-2026.12.12-r9.apk"
             }
           ]
         }
