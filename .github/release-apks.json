@@ -355,9 +355,9 @@
         },
         {
           "type": "file",
-          "url": "https://raw.githubusercontent.com/levi882/Openwrt_packages/30baa64543b114b128790d0a4cd73fa8838d6a22/prebuilt/esa-cert-sync/luci-app-esa-cert-sync-0.1.1-r2.apk",
-          "sha256": "f6612b74c30f49252b2d25bb5d1a758d88ad64ade2750c35b7d137a1b9ff2c36",
-          "output": "luci-app-esa-cert-sync-0.1.1-r2.apk"
+          "url": "https://raw.githubusercontent.com/levi882/Openwrt_packages/2a668dd212aa30e50bfe72872e01aed0ad3ea606/prebuilt/esa-cert-sync/luci-app-esa-cert-sync-0.1.1-r3.apk",
+          "sha256": "9dfc00198548c01a9f2562243795b00af490ffb81f44215b684b3a63cb9d331c",
+          "output": "luci-app-esa-cert-sync-0.1.1-r3.apk"
         }
       ],
       "metadata": {
