@@ -239,26 +239,26 @@
           "type": "archive",
           "format": "tar.gz",
           "url": "https://github.com/levi882/OpenWrt-nikki/releases/download/v1.27.0/nikki_x86_64-openwrt-25.12.tar.gz",
-          "sha256": "96ecc79c3437e3673a31e87ba64dad0f5b6d6c2a0c20b84e7e0eb8eedb918dd0",
+          "sha256": "feb2501b170baf98365fd9f199d83d142e4daa8e2a176de07de511da7ce17b9c",
           "files": [
             {
               "source": "luci-app-nikki-1.27.0-r6.apk",
-              "sha256": "79adb6c0f63fc94ec425fd8bec1e5be6fe6e6553555c6e079d0aae9116cb7b9e",
+              "sha256": "fb8b8782d810f452273ccdb2b9cb1796c57c7e19efe5e06fcd5b9e92451aaf37",
               "output": "luci-app-nikki-1.27.0-r6.apk"
             },
             {
-              "source": "luci-i18n-nikki-zh-cn-26.349.41904~cc07c61.apk",
-              "sha256": "e619e6193b2989be6c7ee16392030b42991925728efa210e48fd2b3f0d6a76a5",
-              "output": "luci-i18n-nikki-zh-cn-26.349.41904~cc07c61.apk"
+              "source": "luci-i18n-nikki-zh-cn-26.351.17063~b530fc7.apk",
+              "sha256": "67eb69d06cf278d5db08bcce2eaa1300ceee942b585e2a549697cd213ab8341d",
+              "output": "luci-i18n-nikki-zh-cn-26.351.17063~b530fc7.apk"
             },
             {
               "source": "mihomo-meta-1.19.35.apk",
-              "sha256": "63a8af214c9f2824dba89f2e0cdd62518478def60a7382283900df8347888f18",
+              "sha256": "b77a6e8c7d3801ad03a5d7f279582d4ff4f1a5508d3bf06b55a1e29c0116edf0",
               "output": "mihomo-meta-1.19.35.apk"
             },
             {
               "source": "nikki-2026.12.12-r9.apk",
-              "sha256": "8290a8a2f8f68479585813887c5e3a1a3313a88dd7543e451ea94ab48450acda",
+              "sha256": "7b92a31b56130cef9e27ddd7a6a47911ce54c8eedc0c5e7d20bc924f998abf88",
               "output": "nikki-2026.12.12-r9.apk"
             }
           ]
