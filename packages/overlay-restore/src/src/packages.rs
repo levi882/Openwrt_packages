@@ -516,6 +516,11 @@ pub fn install_packages(jobs: &Jobs, id: &str) -> Result<()> {
         Ok(service_warnings) => warnings.extend(service_warnings),
         Err(error) => warnings.push(format!("Service repair failed: {error}")),
     }
+    if failures.is_empty()
+        && let Err(error) = crate::services::restart_restored(jobs, id, &options, &mut warnings)
+    {
+        warnings.push(format!("Could not restart restored services: {error}"));
+    }
     state["warnings"] = json!(warnings);
     let status = if !failures.is_empty() {
         "failed_packages"

@@ -2,7 +2,7 @@ use crate::engine::Jobs;
 use crate::settings::Options;
 use crate::util::{atomic_write, quote, random_hex, save_json, tail};
 use anyhow::Result;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 
 fn run(jobs: &Jobs, id: &str, warnings: &mut Vec<String>, arguments: &[&str]) -> Result<i32> {
@@ -42,6 +42,79 @@ fn service(
         return Ok(1);
     }
     run(jobs, id, warnings, &[&script, action])
+}
+
+// Package and service names can differ. Use APK ownership, never a restored
+// filename or an arbitrary boot link, to select application init scripts.
+pub fn restart_restored(
+    jobs: &Jobs,
+    id: &str,
+    options: &Options,
+    warnings: &mut Vec<String>,
+) -> Result<()> {
+    let selected: BTreeSet<_> = options
+        .install_packages
+        .iter()
+        .chain(&options.myfeed_packages)
+        .chain(&options.optional_packages)
+        .map(String::as_str)
+        .collect();
+    let db = fs::read_to_string(jobs.root.join("lib/apk/db/installed"))?;
+    let mut services = BTreeSet::new();
+    for record in db.split("\n\n") {
+        let Some(package) = record.lines().find_map(|l| l.strip_prefix("P:")) else {
+            continue;
+        };
+        if !selected.contains(package) || crate::firmware::system_package(package) {
+            continue;
+        }
+        let mut in_init = false;
+        for line in record.lines() {
+            if let Some(dir) = line.strip_prefix("F:") {
+                in_init = dir == "etc/init.d";
+            } else if in_init && let Some(name) = line.strip_prefix("R:") {
+                if !name.starts_with(|c: char| c.is_ascii_alphanumeric())
+                    || !name
+                        .bytes()
+                        .all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(&b))
+                    || matches!(
+                        name,
+                        "network"
+                            | "firewall"
+                            | "dnsmasq"
+                            | "odhcpd"
+                            | "dropbear"
+                            | "sshd"
+                            | "dockerd"
+                            | "overlay-restore"
+                            | "overlay-restore-bootstrap"
+                            | "smartdns"
+                            | "homebox"
+                            | "iptv-refresh"
+                            | "iptv-refresh-httpd"
+                            | "rpcd"
+                            | "uhttpd"
+                            | "uwsgi"
+                            | "nginx"
+                    )
+                {
+                    continue;
+                }
+                services.insert(name);
+            }
+        }
+    }
+    for name in services {
+        let script = format!("/etc/init.d/{name}");
+        if !jobs.root.join("etc/init.d").join(name).is_file()
+            || jobs.run(&[&script, "enabled"], None, 5)?.0 != 0
+            || jobs.run(&[&script, "running"], None, 5)?.0 != 0
+        {
+            continue;
+        }
+        service(jobs, id, warnings, name, "restart")?;
+    }
+    Ok(())
 }
 
 pub fn repair_services(jobs: &Jobs, id: &str, options: &mut Options) -> Result<Vec<String>> {
