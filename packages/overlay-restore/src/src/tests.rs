@@ -508,6 +508,9 @@ impl Runner for MockRunner {
     fn execute(&self, arguments: &[String], _: Duration) -> (i32, String) {
         let mut state = self.0.lock().unwrap();
         state.commands.push(arguments.to_vec());
+        if arguments[0].starts_with("/etc/init.d/") && state.failed.contains(&arguments.join(" ")) {
+            return (1, "mock service failure".into());
+        }
         if arguments[0] == "apk" {
             let package = arguments
                 .last()
@@ -2703,6 +2706,58 @@ fn atomic_replacement_rejects_symlink_sources_and_targets() {
     assert!(atomic_write(&link, "changed", 0o600).is_err());
     assert!(util::atomic_copy(&temporary.path().join("copy"), &link, 0o600).is_err());
     assert_eq!(fs::read_to_string(real).unwrap(), "original");
+}
+
+#[test]
+fn restored_services_restart_once_only_when_selected_enabled_and_running() {
+    let fixture = Fixture::new();
+    let id = fixture.ready();
+    let mut options = fixture.options.clone();
+    options.install_packages = vec!["demo".into(), "base-files".into()];
+    options.myfeed_packages = vec!["rtp2httpd".into()];
+    options.optional_packages = vec!["optional".into()];
+    let mut db = String::new();
+    for (package, names) in [
+        (
+            "demo",
+            "disabled stopped broken smartdns overlay-restore network",
+        ),
+        ("base-files", "boot"),
+        ("optional", "other-service"),
+        ("unselected", "unrelated"),
+        ("rtp2httpd", "rtp2httpd rtp2httpd"),
+    ] {
+        db.push_str(&format!("P:{package}\nV:1\nF:etc/init.d\n"));
+        for name in names.split_whitespace() {
+            write(&fixture.root.join("etc/init.d").join(name), "script");
+            db.push_str(&format!("R:{name}\n"));
+        }
+        db.push_str("R:../invalid\nF:usr/bin\nR:unrelated\n\n");
+    }
+    write(&fixture.root.join("lib/apk/db/installed"), &db);
+    fixture.runner.0.lock().unwrap().failed.extend(
+        ["disabled enabled", "stopped running", "broken restart"]
+            .map(|cmd| format!("/etc/init.d/{cmd}")),
+    );
+    let mut warnings = Vec::new();
+    services::restart_restored(&fixture.jobs, &id, &options, &mut warnings).unwrap();
+    assert_eq!(warnings.len(), 1);
+    assert!(warnings[0].contains("broken"));
+    let state = fixture.runner.0.lock().unwrap();
+    let restarted: Vec<_> = state
+        .commands
+        .iter()
+        .filter(|cmd| cmd.get(1).is_some_and(|a| a == "restart"))
+        .map(|cmd| cmd[0].as_str())
+        .collect();
+    assert_eq!(
+        restarted,
+        [
+            "/etc/init.d/broken",
+            "/etc/init.d/other-service",
+            "/etc/init.d/rtp2httpd"
+        ]
+    );
 }
 
 #[test]
