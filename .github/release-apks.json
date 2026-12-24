@@ -228,7 +228,7 @@
       "releases": [
         {
           "repository": "levi882/OpenWrt-nikki",
-          "tag": "v1.27.0"
+          "tag": "nikki-2026.12.12-r10"
         }
       ],
       "metadata": {
@@ -238,8 +238,8 @@
         {
           "type": "archive",
           "format": "tar.gz",
-          "url": "https://github.com/levi882/OpenWrt-nikki/releases/download/v1.27.0/nikki_x86_64-openwrt-25.12.tar.gz",
-          "sha256": "3a77b0a3dc308ffce9748adece695fbff986f5d62f6fdf248ca31a7d2bb819bf",
+          "url": "https://github.com/levi882/OpenWrt-nikki/releases/download/nikki-2026.12.12-r10/nikki_x86_64-openwrt-25.12.tar.gz",
+          "sha256": "06c4318dfcdd841a9e69c7c29dbfbed494f0122833cf74ab194896051bbbb75a",
           "files": [
             {
               "source": "luci-app-nikki-1.27.0-r6.apk",
@@ -257,9 +257,9 @@
               "output": "mihomo-meta-1.19.35.apk"
             },
             {
-              "source": "nikki-2026.12.12-r9.apk",
-              "sha256": "7b92a31b56130cef9e27ddd7a6a47911ce54c8eedc0c5e7d20bc924f998abf88",
-              "output": "nikki-2026.12.12-r9.apk"
+              "source": "nikki-2026.12.12-r10.apk",
+              "sha256": "b2111c564de8597d21cd4075186ac358cd26d356da2c9d8d7ffb42042e5be22b",
+              "output": "nikki-2026.12.12-r10.apk"
             }
           ]
         }
