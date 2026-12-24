@@ -239,7 +239,7 @@
           "type": "archive",
           "format": "tar.gz",
           "url": "https://github.com/levi882/OpenWrt-nikki/releases/download/v1.27.0/nikki_x86_64-openwrt-25.12.tar.gz",
-          "sha256": "feb2501b170baf98365fd9f199d83d142e4daa8e2a176de07de511da7ce17b9c",
+          "sha256": "3a77b0a3dc308ffce9748adece695fbff986f5d62f6fdf248ca31a7d2bb819bf",
           "files": [
             {
               "source": "luci-app-nikki-1.27.0-r6.apk",
@@ -253,7 +253,7 @@
             },
             {
               "source": "mihomo-meta-1.19.35.apk",
-              "sha256": "b77a6e8c7d3801ad03a5d7f279582d4ff4f1a5508d3bf06b55a1e29c0116edf0",
+              "sha256": "534c8be9ddf05ebd8f0a73db4f8b548517b5c6260845a9f6f274da3066bf58a3",
               "output": "mihomo-meta-1.19.35.apk"
             },
             {
