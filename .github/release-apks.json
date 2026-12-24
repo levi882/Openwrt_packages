@@ -228,7 +228,7 @@
       "releases": [
         {
           "repository": "levi882/OpenWrt-nikki",
-          "tag": "nikki-2026.12.12-r10"
+          "tag": "smart-channel-15d3fbb"
         }
       ],
       "metadata": {
@@ -238,8 +238,8 @@
         {
           "type": "archive",
           "format": "tar.gz",
-          "url": "https://github.com/levi882/OpenWrt-nikki/releases/download/nikki-2026.12.12-r10/nikki_x86_64-openwrt-25.12.tar.gz",
-          "sha256": "06c4318dfcdd841a9e69c7c29dbfbed494f0122833cf74ab194896051bbbb75a",
+          "url": "https://github.com/levi882/OpenWrt-nikki/releases/download/smart-channel-15d3fbb/nikki_x86_64-openwrt-25.12.tar.gz",
+          "sha256": "56962a68fe23a93c943cbb98f67054a27fce2619cf23c255ef12ad7c79bdc0e6",
           "files": [
             {
               "source": "luci-app-nikki-1.27.0-r6.apk",
@@ -253,7 +253,7 @@
             },
             {
               "source": "mihomo-meta-1.19.35.apk",
-              "sha256": "534c8be9ddf05ebd8f0a73db4f8b548517b5c6260845a9f6f274da3066bf58a3",
+              "sha256": "6f98e17fb28d0ac7c0380cace2e7e006f749bba616aa8cd6cb729309271fee6b",
               "output": "mihomo-meta-1.19.35.apk"
             },
             {
