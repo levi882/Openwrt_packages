@@ -14,6 +14,59 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tempfile::{TempDir, tempdir};
 
+#[test]
+fn smart_recovery_is_limited_to_pinned_components() {
+    let temp = tempdir().unwrap();
+    let file = temp.path().join("backup.tar.gz");
+    let mut options = Options::defaults();
+    options.clean_overlay = true;
+    backup(
+        &file,
+        &[
+            ("etc/config/nikki", b"config"),
+            ("etc/nikki/run/cache.db", b"db"),
+            ("etc/nikki/run/Model.bin", b"model"),
+            ("etc/nikki/run/config.yaml", b"runtime"),
+            ("etc/init.d/other", b"other"),
+            ("usr/libexec/other", b"other"),
+        ],
+        0o644,
+    );
+    let plan = inspect_backup(&file, &options, &temp.path().join("ok")).unwrap();
+    assert_eq!(plan.files.len(), 3);
+    assert!(
+        plan.files
+            .iter()
+            .filter(|f| f.path.contains("/run/"))
+            .all(|f| f.mode == 0o600)
+    );
+    backup(
+        &file,
+        &[
+            ("etc/config/nikki", b"x"),
+            ("etc/init.d/zgo-yama", b"untrusted"),
+        ],
+        0o755,
+    );
+    assert!(inspect_backup(&file, &options, &temp.path().join("bad")).is_err());
+    write(
+        &temp.path().join("lib/apk/db/installed"),
+        b"C:old\nP:mihomo-meta\nV:1.19.35\n\nP:kernel\nV:1\n\n",
+    );
+    smart::unseed(temp.path()).unwrap();
+    assert_eq!(
+        fs::read_to_string(temp.path().join("lib/apk/db/installed")).unwrap(),
+        "P:kernel\nV:1\n\n"
+    );
+    assert!(
+        smart::verify_cache(&BTreeMap::from([(
+            "mihomo-meta-1.19.35.apk".into(),
+            "stock".into()
+        )]))
+        .is_err()
+    );
+}
+
 fn write(path: &Path, data: impl AsRef<[u8]>) {
     fs::create_dir_all(path.parent().unwrap()).unwrap();
     fs::write(path, data).unwrap();
@@ -86,7 +139,7 @@ fn seed_local_feed(fixture: &mut Fixture) -> PathBuf {
         ),
     );
     let manifest = json!({"format": 1, "created": 1, "arch": "x86_64", "myfeed": fixture.options.myfeed_repo,
-        "packages": ["curl", "overlay-restore@myfeed>=0.2.0-r21", "luci-app-overlay-restore@myfeed>=0.2.0-r23"],
+        "packages": ["curl", "overlay-restore@myfeed>=0.2.0-r23", "luci-app-overlay-restore@myfeed>=0.2.0-r23"],
         "warnings": [], "files": {"curl-test.apk": util::digest_file(&store.join("cache/curl-test.apk")).unwrap(),
             "../repositories.list": util::digest_file(&store.join("repositories.list")).unwrap()}});
     save_json(&store.join("manifest.json"), &manifest).unwrap();
@@ -1979,7 +2032,7 @@ fn package_retry_does_not_repeat_completed_upgrades() {
             })
             .count()
     };
-    assert_eq!(attempts("nikki@myfeed>=2026.12.12-r9"), 1);
+    assert_eq!(attempts("nikki@myfeed>=2026.12.12-r10"), 1);
     assert_eq!(attempts("luci-app-nikki@myfeed>=1.27.0-r6"), 2);
 }
 

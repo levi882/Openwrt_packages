@@ -14,6 +14,7 @@ pub fn system_package(name: &str) -> bool {
         "base-files"
             | "busybox"
             | "libc"
+            | "zlib"
             | "kernel"
             | "procd"
             | "rpcd"
