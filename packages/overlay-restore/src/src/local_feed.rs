@@ -124,7 +124,7 @@ fn directory(jobs: &Jobs, value: &str, create: bool) -> Result<PathBuf> {
 }
 
 fn required(_jobs: &Jobs, options: &Options) -> Result<Vec<String>> {
-    let packages: Vec<String> = options
+    let mut packages: Vec<String> = options
         .install_packages
         .iter()
         .cloned()
@@ -135,10 +135,13 @@ fn required(_jobs: &Jobs, options: &Options) -> Result<Vec<String>> {
                 .map(|p| crate::packages::feed_request(p)),
         )
         .chain([
-            "overlay-restore@myfeed>=0.2.0-r21".into(),
+            "overlay-restore@myfeed>=0.2.0-r23".into(),
             "luci-app-overlay-restore@myfeed>=0.2.0-r23".into(),
         ])
         .collect();
+    if options.myfeed_packages.iter().any(|p| p == "nikki") {
+        packages.push(crate::smart::REQUEST.into());
+    }
     Ok(packages)
 }
 
@@ -185,8 +188,9 @@ fn repositories(jobs: &Jobs, myfeed: &str) -> Result<String> {
             output.push(line.to_owned());
         }
     }
-    output.push(myfeed.to_owned());
-    output.push(format!("@myfeed {myfeed}"));
+    // APK resolves identical versions using repository order, even with a tag.
+    output.insert(0, myfeed.to_owned());
+    output.insert(1, format!("@myfeed {myfeed}"));
     Ok(output.join("\n") + "\n")
 }
 
@@ -388,6 +392,9 @@ fn download(jobs: &Jobs, state: &Value) -> Result<(String, Vec<String>)> {
     if !files.keys().any(|n| n.ends_with(".apk")) {
         bail!("APK did not download any packages");
     }
+    if packages.iter().any(|p| p == crate::smart::REQUEST) {
+        crate::smart::verify_cache(&files)?;
+    }
     files.insert("../repositories.list".into(), digest_file(&repo)?);
     let manifest = Manifest {
         format: 1,
@@ -451,6 +458,9 @@ fn load(jobs: &Jobs, options: &Options, snapshot: &str, verify: bool) -> Result<
         }
     }
     let manifest: Manifest = read_json(&store.join("manifest.json"))?;
+    if options.myfeed_packages.iter().any(|p| p == "nikki") {
+        crate::smart::verify_cache(&manifest.files)?;
+    }
     if manifest.format != 1 || manifest.arch != "x86_64" {
         bail!("Unsupported local feed snapshot");
     }

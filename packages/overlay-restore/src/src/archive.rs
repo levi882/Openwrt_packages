@@ -344,6 +344,9 @@ fn exclusion(
     if path.split('/').any(|part| part.starts_with(".wh.")) || kind == "special" {
         return "whiteouts and special files";
     }
+    if options.clean_overlay && kind == "file" && crate::smart::extra(path) {
+        return "";
+    }
     let prefixes = [
         "etc/apk",
         "lib/apk",
@@ -385,6 +388,7 @@ fn exclusion(
         "etc/nikki/scripts/firewall_include.sh",
         "etc/nikki/scripts/include.sh",
         "etc/nikki/scripts/debug.sh",
+        "etc/nikki/scripts/core_guard.sh",
         "etc/nikki/scripts/repair_legacy_init.sh",
         "etc/nikki/scripts/update_china_ip.sh",
         "etc/board.json",
@@ -511,6 +515,13 @@ pub fn inspect_backup(filename: &Path, options: &Options, staging: &Path) -> Res
         if !reason.is_empty() {
             *skipped.entry(reason.to_owned()).or_insert(0) += 1;
         } else {
+            if matches!(
+                path.as_str(),
+                "etc/nikki/run/Model.bin" | "etc/nikki/run/cache.db"
+            ) || path.ends_with(".key") && path.starts_with("etc/nikki/run/certs/")
+            {
+                entry.mode = 0o600;
+            }
             entry.path = path.clone();
             if selected.insert(path.clone(), entry).is_some() {
                 bail!("Duplicate restored path: {path}");
@@ -570,11 +581,15 @@ pub fn inspect_backup(filename: &Path, options: &Options, staging: &Path) -> Res
         selected.sha256 = hex(&digest.finalize());
         Ok(())
     })?;
+    let files: Vec<_> = selected.into_values().collect();
+    if options.clean_overlay {
+        crate::smart::validate(&files)?;
+    }
     Ok(Plan {
         layout: layout.to_owned(),
         expanded_bytes: expanded,
         selected_bytes,
-        files: selected.into_values().collect(),
+        files,
         skipped,
         metadata_available: available,
         warnings: if available || layout == "sysupgrade" {

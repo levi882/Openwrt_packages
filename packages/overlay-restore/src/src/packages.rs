@@ -20,7 +20,7 @@ struct Repository {
 }
 
 // Require the fork revisions newer than the stock 1.27.0 firmware pair.
-pub(crate) const NIKKI_REQUEST: &str = "nikki@myfeed>=2026.12.12-r9";
+pub(crate) const NIKKI_REQUEST: &str = "nikki@myfeed>=2026.12.12-r10";
 
 pub(crate) fn feed_request(name: &str) -> String {
     match name {

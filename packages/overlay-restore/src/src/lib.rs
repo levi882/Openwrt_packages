@@ -8,6 +8,7 @@ pub mod packages;
 pub mod rpc;
 pub mod services;
 pub mod settings;
+mod smart;
 pub mod util;
 
 #[cfg(test)]

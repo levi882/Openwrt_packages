@@ -475,9 +475,22 @@ fn bootstrap(jobs: &Jobs, id: &str, upper: &Path, options: &Options) -> Result<(
         "--no-commit-hooks",
         "add",
         "--upgrade",
-        "overlay-restore@myfeed>=0.2.0-r21",
-        "luci-app-overlay-restore@myfeed>=0.2.0-r23",
     ];
+    if options.myfeed_packages.iter().any(|p| p == "nikki") {
+        // The active APK database must never be modified during preparation.
+        crate::smart::unseed(upper)?;
+        let mut core = arguments.clone();
+        core.push(crate::smart::REQUEST);
+        let (code, output) =
+            crate::firmware::transaction(upper, &core, |checked| run_apk(checked, 600))?;
+        if code != 0 || digest_file(&upper.join("usr/libexec/mihomo"))? != crate::smart::BINARY {
+            bail!("Unable to verify clean Smart installation: {output}");
+        }
+    }
+    arguments.extend([
+        "overlay-restore@myfeed>=0.2.0-r23",
+        "luci-app-overlay-restore@myfeed>=0.2.0-r23",
+    ]);
     for (name, argument) in [
         ("smartdns", "smartdns@myfeed"),
         ("nikki", crate::packages::NIKKI_REQUEST),
@@ -785,6 +798,14 @@ fn prepare(jobs: &Jobs, id: &str) -> Result<Journal> {
             bail!("Persistent payload changed: {}", entry.path);
         }
         atomic_copy(&new_destination(&upper, &entry.path)?, &source, entry.mode)?;
+    }
+    if crate::smart::validate(&plan.files)? {
+        if !upper.join("etc/nikki/scripts/core_guard.sh").is_file()
+            || digest_file(&upper.join("usr/libexec/mihomo"))? != crate::smart::BINARY
+        {
+            bail!("Smart recovery needs the verified Nikki and Mihomo packages");
+        }
+        crate::smart::finish(&upper, &plan.files)?;
     }
     if let Some(activation) = &journal.activation {
         let fstab = upper.join("etc/config/fstab");
