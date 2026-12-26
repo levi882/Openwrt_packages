@@ -430,6 +430,7 @@ return view.extend({
 
     confirm: function(task) {
         const settings = task.plan.settings;
+        const feedback = E('p', { 'role': 'alert', 'style': 'display:none;overflow-wrap:anywhere' });
         ui.showModal('确认恢复计划', [
             E('p', '将覆盖预览中的配置和自定义文件，并在重启后恢复所选软件包。'),
             E('p', settings.clean_overlay ? '将使用当前固件的基础系统与包数据库，提前安装恢复工具及所需 DNS / 代理程序，再在干净环境中恢复配置。' :
@@ -441,15 +442,25 @@ return view.extend({
             settings.restore_credentials ? E('p', { 'class': 'alert-message warning' }, '备份中的账号及 SSH 凭据会恢复，重连后可能需要使用备份中的密码登录。') : '',
             task.plan.lan_ip ? E('p', '备份中的 LAN 地址：' + task.plan.lan_ip) : '',
             E('p', settings.reboot ? '配置迁移完成后会自动重启。' : '配置迁移完成后需要手动重启。'),
+            feedback,
             E('div', { 'class': 'right' }, [
                 E('button', { 'class': 'btn', 'click': ui.hideModal }, '取消'), ' ',
                 E('button', {
                     'class': 'btn cbi-button-action important',
                     'click': ui.createHandlerFn(this, function() {
+                        feedback.style.display = 'block';
+                        feedback.className = 'alert-message';
+                        feedback.textContent = '正在提交恢复计划，请勿重复点击或重启。';
                         return callApply(task.id, task.id).then(checked).then(L.bind(function() {
                             ui.hideModal();
-                            return this.refresh();
-                        }, this)).catch(function(error) { ui.addNotification(null, E('p', error.message)); });
+                            return this.refresh().catch(function(error) { ui.addNotification(null, E('p', error.message)); });
+                        }, this), function(error) {
+                            const message = String(error && error.message || error);
+                            feedback.className = 'alert-message error';
+                            feedback.textContent = message.includes('An earlier overlay is still retained')
+                                ? '目标分区仍保留上次恢复的回退副本。请先核实旧任务并处理副本，本次恢复尚未启动。'
+                                : '提交遇到问题，请先查看任务状态，避免重复提交。' + message;
+                        });
                     })
                 }, '执行恢复')
             ])

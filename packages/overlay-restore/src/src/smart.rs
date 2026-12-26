@@ -10,6 +10,29 @@ pub const REQUEST: &str = "mihomo-meta@myfeed=1.19.35";
 pub const BINARY: &str = "8483522a1a1b83e50869929547b518d427e5bdef9c7aad5f76f8e1256a2bb4c6";
 const APK: &str = "6f98e17fb28d0ac7c0380cace2e7e006f749bba616aa8cd6cb729309271fee6b";
 
+pub fn install(
+    offline: bool,
+    mut attempt: impl FnMut(u8) -> Result<(i32, String)>,
+) -> Result<(i32, String)> {
+    for n in 0..=2 {
+        let (code, output) = attempt(n)?;
+        let errors = output
+            .lines()
+            .filter(|line| line.starts_with("ERROR:"))
+            .collect::<Vec<_>>();
+        if !offline
+            || code != 1
+            || n == 2
+            || errors != ["ERROR: mihomo-meta-1.19.35: UNTRUSTED signature"]
+            || !output.contains("(1/1) Installing mihomo-meta (1.19.35)")
+            || output.contains("Application dependencies cannot be resolved")
+        {
+            return Ok((code, output));
+        }
+    }
+    unreachable!()
+}
+
 pub fn verify_cache(files: &BTreeMap<String, String>) -> Result<()> {
     let mut found = files
         .iter()
@@ -162,4 +185,48 @@ pub fn finish(upper: &Path, files: &[Entry]) -> Result<()> {
         fs::set_permissions(upper.join(p), fs::Permissions::from_mode(mode))?;
     }
     Ok(())
+}
+
+#[test]
+fn offline_smart_retry_is_bounded_and_specific() {
+    let msg =
+        "(1/1) Installing mihomo-meta (1.19.35)\nERROR: mihomo-meta-1.19.35: UNTRUSTED signature";
+    for (offline, output, tries) in [
+        (true, msg.to_owned(), 3),
+        (false, msg.to_owned(), 1),
+        (true, format!("{msg}\nERROR: unrelated"), 1),
+        (true, msg.replace("UNTRUSTED signature", "disk full"), 1),
+        (
+            true,
+            format!("Application dependencies cannot be resolved: {msg}"),
+            1,
+        ),
+    ] {
+        let mut calls = 0;
+        assert_eq!(
+            install(offline, |_| {
+                calls += 1;
+                Ok((1, output.clone()))
+            })
+            .unwrap()
+            .0,
+            1
+        );
+        assert_eq!(calls, tries);
+    }
+    assert_eq!(
+        install(true, |n| Ok((i32::from(n < 2), msg.to_owned())))
+            .unwrap()
+            .0,
+        0
+    );
+    assert!(
+        install(true, |n| {
+            if n > 0 {
+                bail!("changed cache")
+            }
+            Ok((1, msg.to_owned()))
+        })
+        .is_err()
+    );
 }

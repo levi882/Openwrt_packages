@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=overlay-restore
 PKG_VERSION:=0.2.0
-PKG_RELEASE:=23
+PKG_RELEASE:=24
 PKG_LICENSE:=MIT
 
 OVERLAY_RESTORE_CARGO?=cargo
