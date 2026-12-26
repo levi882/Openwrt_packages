@@ -481,8 +481,19 @@ fn bootstrap(jobs: &Jobs, id: &str, upper: &Path, options: &Options) -> Result<(
         crate::smart::unseed(upper)?;
         let mut core = arguments.clone();
         core.push(crate::smart::REQUEST);
-        let (code, output) =
-            crate::firmware::transaction(upper, &core, |checked| run_apk(checked, 600))?;
+        let (code, output) = crate::smart::install(local_cache.is_some(), |attempt| {
+            if attempt > 0 {
+                jobs.log(id, &format!("Smart APK signature check failed. Rechecking local snapshot before retry {attempt}/2."))?;
+                let fresh = crate::local_feed::task(jobs, id, true)?
+                    .context("Offline recovery snapshot unavailable")?;
+                if !local_cache.as_ref().is_some_and(|old| {
+                    old.cache == fresh.cache && old.repositories == fresh.repositories
+                }) {
+                    bail!("Offline recovery snapshot changed");
+                }
+            }
+            crate::firmware::transaction(upper, &core, |checked| run_apk(checked, 600))
+        })?;
         if code != 0 || digest_file(&upper.join("usr/libexec/mihomo"))? != crate::smart::BINARY {
             bail!("Unable to verify clean Smart installation: {output}");
         }
