@@ -60,12 +60,12 @@
     "tag": "v1.26.0"
   },
   "rtp2httpd": {
-    "i18n_sha": "712fe32b6d30b80f0719158f6c7252557c4dd496f0b420522c4701e45982286a",
-    "luci_sha": "1d76e0d6e8c7ff77b6651f353f84a576fd2c35e5dcf1f26ad1aab201adc0ed05",
-    "main_sha": "1c870a54502940cd893be5b10dcf7e17fb27ea924fa38a522e1f0dfbef4d10fd",
+    "i18n_sha": "6a6c9eff10b4b032dd0b9a3164bf38a8d232de684b99478e589b8c0bd2761f42",
+    "luci_sha": "e92e30b55dde18485eb333a865bb383ab82490feadae872c2b2a0b9a039f70c5",
+    "main_sha": "34bdec3c65eef9caa715521a53e272d545b7cf8da94d9dbc95ad0985a3db4304",
     "package_release": "r1",
-    "tag": "v3.11.0",
-    "version": "3.11.0"
+    "tag": "v3.18.1",
+    "version": "3.18.1"
   },
   "smartdns": {
     "luci_sha": "162a653278ca627dbfb313b761aca685f2338ba1c03ab60c72291c881511a923",
