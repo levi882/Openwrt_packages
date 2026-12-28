@@ -270,27 +270,27 @@
       "releases": [
         {
           "repository": "stackia/rtp2httpd",
-          "tag": "v3.17.2"
+          "tag": "v3.18.1"
         }
       ],
       "artifacts": [
         {
           "type": "file",
-          "url": "https://github.com/stackia/rtp2httpd/releases/download/v3.17.2/rtp2httpd-3.17.2-r1_x86_64.apk",
-          "sha256": "02c60e8eec4c82c4746d19d80ce68f5b8d42dfee68e1861c3c42b4732dd15f79",
-          "output": "rtp2httpd-3.17.2-r1.apk"
+          "url": "https://github.com/stackia/rtp2httpd/releases/download/v3.18.1/rtp2httpd-3.18.1-r1_x86_64.apk",
+          "sha256": "34bdec3c65eef9caa715521a53e272d545b7cf8da94d9dbc95ad0985a3db4304",
+          "output": "rtp2httpd-3.18.1-r1.apk"
         },
         {
           "type": "file",
-          "url": "https://github.com/stackia/rtp2httpd/releases/download/v3.17.2/luci-app-rtp2httpd-3.17.2-r1.apk",
-          "sha256": "8ae1d9aabe35e32f84cbb88527080a8fcc6f956a27827097c8709b5e26c85387",
-          "output": "luci-app-rtp2httpd-3.17.2-r1.apk"
+          "url": "https://github.com/stackia/rtp2httpd/releases/download/v3.18.1/luci-app-rtp2httpd-3.18.1-r1.apk",
+          "sha256": "e92e30b55dde18485eb333a865bb383ab82490feadae872c2b2a0b9a039f70c5",
+          "output": "luci-app-rtp2httpd-3.18.1-r1.apk"
         },
         {
           "type": "file",
-          "url": "https://github.com/stackia/rtp2httpd/releases/download/v3.17.2/luci-i18n-rtp2httpd-zh-cn-3.17.2.apk",
-          "sha256": "148467ff0b9d72a3d6045816293a85db286c5f3e417743c57e5a21bd38359558",
-          "output": "luci-i18n-rtp2httpd-zh-cn-3.17.2.apk"
+          "url": "https://github.com/stackia/rtp2httpd/releases/download/v3.18.1/luci-i18n-rtp2httpd-zh-cn-3.18.1.apk",
+          "sha256": "6a6c9eff10b4b032dd0b9a3164bf38a8d232de684b99478e589b8c0bd2761f42",
+          "output": "luci-i18n-rtp2httpd-zh-cn-3.18.1.apk"
         }
       ]
     },
